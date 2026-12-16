@@ -12,21 +12,17 @@ spec:
       chart: cryptpad
       sourceRef:
         kind: HelmRepository
-        name: cryptpad-github
+        name: cryptpad
   values:
+    mainDomain: cryptpad.freifunk-duesseldorf.de
     config:
-      adminKeys: [
-        "[nomaster@pad.freifunk-duesseldorf.de/WUdnwywXbKnT6QsT6OuZXQqJOQCZwiZDz2y3492oGpw=]",
-      ]
+      adminKeys:
+      - "[nomaster@pad.freifunk-duesseldorf.de/WUdnwywXbKnT6QsT6OuZXQqJOQCZwiZDz2y3492oGpw=]"
     ingress:
       enabled: true
       annotations:
         cert-manager.io/cluster-issuer: letsencrypt-prod
-      hosts:
-      - host: cryptpad.freifunk-duesseldorf.de
-      - host: pad.freifunk-duesseldorf.de
       tls:
-      - hosts:
+      - secretName: cryptpad-tls-prod
+        hosts:
         - cryptpad.freifunk-duesseldorf.de
-        - pad.freifunk-duesseldorf.de
-        secretName: cryptpad-tls-prod
